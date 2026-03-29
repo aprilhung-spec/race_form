@@ -364,6 +364,69 @@
     .form-card { padding: 24px 18px; }
     .divider { grid-column: 1; }
   }
+
+  .fee-box {
+    background: linear-gradient(135deg, rgba(255,77,28,.12), rgba(255,214,0,.08));
+    border: 1.5px solid var(--orange);
+    border-radius: 8px;
+    padding: 18px 22px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .fee-amount {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 32px;
+    color: var(--yellow);
+    letter-spacing: .06em;
+    flex-shrink: 0;
+  }
+
+  .fee-note {
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.5;
+  }
+
+  .bank-box {
+    background: var(--mid);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--yellow);
+    border-radius: 6px;
+    padding: 18px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .bank-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 16px;
+    letter-spacing: .1em;
+    color: var(--yellow);
+    margin-bottom: 2px;
+  }
+
+  .bank-row {
+    display: flex;
+    justify-content: space-between;
+    font-size: 13.5px;
+    color: var(--text);
+  }
+
+  .bank-row span:first-child {
+    color: var(--muted);
+    flex-shrink: 0;
+    margin-right: 16px;
+  }
+
+  .bank-acct {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 17px;
+    letter-spacing: .08em;
+    color: var(--orange) !important;
+  }
 </style>
 </head>
 <body>
@@ -400,19 +463,19 @@
   <div class="section-title">參賽禮 · RACE PERKS</div>
   <div class="perks">
     <div class="perk">
-      <span class="perk-icon">🥇</span>
+      <span class="perk-icon">★</span>
       <span class="perk-text">完賽獎牌一枚</span>
     </div>
     <div class="perk">
-      <span class="perk-icon">🙌</span>
+      <span class="perk-icon">★</span>
       <span class="perk-text">大家的 HI-FIVE 一個</span>
     </div>
     <div class="perk">
-      <span class="perk-icon">🤗</span>
+      <span class="perk-icon">★</span>
       <span class="perk-text">宗穎的愛的抱抱一個</span>
     </div>
     <div class="perk">
-      <span class="perk-icon">🍱</span>
+      <span class="perk-icon">★</span>
       <span class="perk-text">沿路行動式補給（時間地點 TBC）</span>
     </div>
   </div>
@@ -492,16 +555,42 @@
           <div class="brunch-options">
             <div class="radio-card">
               <input type="radio" id="brunch_yes" name="brunch" value="yes" required>
-              <label for="brunch_yes">🍳 要！吃吃喝喝</label>
+              <label for="brunch_yes">要！吃吃喝喝</label>
             </div>
             <div class="radio-card">
               <input type="radio" id="brunch_no" name="brunch" value="no">
-              <label for="brunch_no">🏃 不了，跑完回家</label>
+              <label for="brunch_no">不了，跑完回家</label>
             </div>
             <div class="radio-card">
               <input type="radio" id="brunch_maybe" name="brunch" value="maybe">
-              <label for="brunch_maybe">🤔 看情況</label>
+              <label for="brunch_maybe">看情況</label>
             </div>
+          </div>
+
+          <!-- 報名費 -->
+          <hr class="divider">
+          <div class="section-label">報名費</div>
+
+          <div class="field full">
+            <div class="fee-box">
+              <div class="fee-amount">NT$300</div>
+              <div class="fee-note">多退少補，賽後依實際費用結算</div>
+            </div>
+          </div>
+
+          <div class="field full">
+            <div class="bank-box">
+              <div class="bank-title">匯款資訊</div>
+              <div class="bank-row"><span>銀行</span><span>中國信託商業銀行（822）</span></div>
+              <div class="bank-row"><span>分行</span><span>豐原分行（0392）</span></div>
+              <div class="bank-row"><span>帳號</span><span class="bank-acct">392540901856</span></div>
+            </div>
+          </div>
+
+          <div class="field full">
+            <label>匯款後5碼 *</label>
+            <input type="text" name="transfer_code" placeholder="例：12345" maxlength="5" inputmode="numeric" required>
+            <div class="pb-hint">請完成匯款後填入帳號末5碼，匯款資訊將另行提供</div>
           </div>
 
           <!-- Submit -->
@@ -515,7 +604,7 @@
 
     <!-- Success state -->
     <div class="success" id="successMsg">
-      <div class="success-icon">🏅</div>
+      <div class="success-icon"></div>
       <h2>報名成功！See You at the Start Line</h2>
       <p>感謝你的報名！<br>賽前資訊（集合地點、補給位置等）將另行通知。<br>好好練跑，我們 5/17 早上 6 點見！</p>
     </div>
@@ -545,7 +634,8 @@
       emergency_relation: form.emergency_relation.value,
       current_pb: form.current_pb.value,
       target_pb: form.target_pb.value,
-      brunch: brunch.value
+      brunch: brunch.value,
+      transfer_code: form.transfer_code.value
     };
 
     const btn = form.querySelector('button[type="submit"]');
